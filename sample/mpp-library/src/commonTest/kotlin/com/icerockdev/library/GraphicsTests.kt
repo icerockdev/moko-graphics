@@ -8,8 +8,15 @@ import dev.icerock.moko.graphics.Color
 import dev.icerock.moko.graphics.parseColor
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class GraphicsTests {
+
+    @Test
+    fun rejectSignedHexChannels() {
+        assertFailsWith<IllegalArgumentException> { Color.parseColor("#11-133") }
+        assertFailsWith<IllegalArgumentException> { Color.parseColor("+F112233") }
+    }
 
     @Test
     fun parseWithoutAlphaTest() {

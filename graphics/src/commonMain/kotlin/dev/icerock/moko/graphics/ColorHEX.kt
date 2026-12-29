@@ -29,6 +29,7 @@ package dev.icerock.moko.graphics
 @Suppress("MagicNumber")
 public fun Color.Companion.parseColor(colorHEX: String): Color {
     val clean = colorHEX.removePrefix("#").uppercase()
+    require(clean.all { it.digitToIntOrNull(16) != null }) { "Expected hexadecimal digits in $colorHEX" }
 
     return when (clean.length) {
         3 -> {
